@@ -21,12 +21,6 @@ function filterBooks() {
 
 searchInput.addEventListener('input', filterBooks);
 categorySelect.addEventListener('change', filterBooks);
-document.querySelectorAll('.small-btn[data-title]').forEach(button => {
-  button.addEventListener('click', () => {
-    const subject = encodeURIComponent(`Enquiry about ${button.dataset.title}`);
-    window.location.href = `mailto:simotwowilly4@gmail.com?subject=${subject}`;
-  });
-});
 document.getElementById('year').textContent = new Date().getFullYear();
 document.getElementById('menuToggle').addEventListener('click', () => navigation.classList.toggle('open'));
 navigation.querySelectorAll('a').forEach(link => {
