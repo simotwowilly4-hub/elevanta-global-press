@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Elevanta Global Press — discover and access digital books, guides and learning resources from anywhere in the world.">
   <meta name="theme-color" content="#081426">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'mailto:'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Elevanta Global Press | Ideas That Travel</title>
   <style>
     :root{--navy:#081426;--navy2:#10233d;--gold:#d8b568;--gold2:#f0d99e;--ink:#172338;--muted:#64748b;--paper:#f7f8fb;--white:#fff}
@@ -35,7 +37,7 @@
     .cover span{font:700 26px Georgia,serif;max-width:220px;line-height:1.15}
     .book-info{padding:18px;display:flex;flex-direction:column;flex:1}.tag{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#9a742f;font-weight:800}
     .book-info h3{margin:7px 0 5px;color:var(--navy);font-size:18px}.book-info p{color:var(--muted);font-size:13px;margin:0 0 16px;flex:1}
-    .book-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.price{font-weight:800;color:var(--navy)}.small-btn{background:var(--navy);color:#fff;border:0;padding:9px 12px;border-radius:6px;font-weight:700;cursor:pointer}
+    .book-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.price{font-weight:800;color:var(--navy)}.small-btn{background:var(--navy);color:#fff;border:0;padding:9px 12px;border-radius:6px;font-weight:700;cursor:pointer}.small-btn:disabled{opacity:.55;cursor:not-allowed}
     .empty{display:none;text-align:center;color:var(--muted);padding:30px}
     .feature-band{background:#eaeef4;padding:48px 0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.feature{background:#fff;border-radius:10px;padding:22px}.feature b{display:block;color:var(--navy);margin:8px 0}.feature p{font-size:13px;color:var(--muted);margin:0}
     .about{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.about-panel{background:var(--navy);color:#fff;border-radius:14px;padding:30px}.about-panel h3{font:700 25px Georgia,serif;color:var(--gold2);margin-top:0}.about-panel p{color:#d5dce7}
@@ -79,19 +81,19 @@
       <div class="grid" id="bookGrid">
         <article class="book-card" data-category="Personal Development" data-search="the architecture of becoming personal development growth">
           <div class="cover"><span>THE<br>ARCHITECTURE<br>OF BECOMING</span></div>
-          <div class="book-info"><span class="tag">Personal Development</span><h3>The Architecture of Becoming</h3><p>A developing title about personal growth, identity and the process of becoming.</p><div class="book-bottom"><span class="price">Coming soon</span><button class="small-btn" onclick="contactFor('The Architecture of Becoming')">Enquire</button></div></div>
+          <div class="book-info"><span class="tag">Personal Development</span><h3>The Architecture of Becoming</h3><p>A developing title about personal growth, identity and the process of becoming.</p><div class="book-bottom"><span class="price">KES 100 / USD 5</span><button class="small-btn" data-checkout="architectureOfBecomingKes" disabled>Buy · KES 100</button><button class="small-btn" data-checkout="architectureOfBecomingUsd" disabled>Buy · USD 5</button></div></div>
         </article>
         <article class="book-card" data-category="Personal Development" data-search="development of mental attitude contribution mindset">
           <div class="cover" style="background:linear-gradient(135deg,#263d5d,#111b2b)"><span>DEVELOPMENT OF<br>MENTAL ATTITUDE<br>& CONTRIBUTION</span></div>
-          <div class="book-info"><span class="tag">Personal Development</span><h3>Development of Mental Attitude &amp; Contribution</h3><p>A developing work exploring mindset, responsibility and meaningful contribution.</p><div class="book-bottom"><span class="price">Coming soon</span><button class="small-btn" onclick="contactFor('Development of Mental Attitude & Contribution')">Enquire</button></div></div>
+          <div class="book-info"><span class="tag">Personal Development</span><h3>Development of Mental Attitude &amp; Contribution</h3><p>A developing work exploring mindset, responsibility and meaningful contribution.</p><div class="book-bottom"><span class="price">KES 100 / USD 5</span><button class="small-btn" data-checkout="mentalAttitudeContributionKes" disabled>Buy · KES 100</button><button class="small-btn" data-checkout="mentalAttitudeContributionUsd" disabled>Buy · USD 5</button></div></div>
         </article>
         <article class="book-card" data-category="Education" data-search="cure to low standard mind education">
           <div class="cover" style="background:linear-gradient(135deg,#75572c,#17243a)"><span>CURE TO<br>LOW STANDARD</span></div>
-          <div class="book-info"><span class="tag">Education &amp; Personal Development</span><h3>Cure to Low Standard</h3><p>A developing novel examining the mind, choices and the struggle to rise beyond limiting standards.</p><div class="book-bottom"><span class="price">Coming soon</span><button class="small-btn" onclick="contactFor('Cure to Low Standard')">Enquire</button></div></div>
+          <div class="book-info"><span class="tag">Education &amp; Personal Development</span><h3>Cure to Low Standard</h3><p>A developing novel examining the mind, choices and the struggle to rise beyond limiting standards.</p><div class="book-bottom"><span class="price">KES 100 / USD 5</span><button class="small-btn" data-checkout="cureToLowStandardKes" disabled>Buy · KES 100</button><button class="small-btn" data-checkout="cureToLowStandardUsd" disabled>Buy · USD 5</button></div></div>
         </article>
       </div>
       <div class="empty" id="empty">No titles match your search. Try another keyword or category.</div>
-      <p class="notice">The titles displayed as “Coming soon” are previews, not products currently available for purchase. New releases and prices will be announced here.</p>
+      <p class="notice" id="checkoutStatus" role="status">Buy buttons are disabled until secure Stripe Payment Links are configured for each book and currency.</p>
     </div>
   </section>
 
@@ -111,35 +113,12 @@
   </section>
 
   <section class="contact" id="contact">
-    <div class="wrap contact-row"><div><div class="eyebrow">Start a conversation</div><h2>Have a question or a publishing enquiry?</h2><p>Contact Elevanta Global Press for catalogue updates, author enquiries and general information.</p></div><a class="btn" href="mailto:YOUR-EMAIL@example.com?subject=Elevanta%20Global%20Press%20Enquiry">Email us</a></div>
+    <div class="wrap contact-row"><div><div class="eyebrow">Start a conversation</div><h2>Have a question or a publishing enquiry?</h2><p>Contact Elevanta Global Press for catalogue updates, author enquiries and general information.</p></div><a class="btn" href="mailto:simotwowilly4@gmail.com?subject=Elevanta%20Global%20Press%20Enquiry">Email us</a></div>
   </section>
 </main>
 <footer><div class="wrap footer-row"><span>© <span id="year"></span> Elevanta Global Press. All rights reserved.</span><span>Ideas That Travel.</span></div></footer>
-<script>
-  const searchInput=document.getElementById('search');
-  const categorySelect=document.getElementById('category');
-  const cards=[...document.querySelectorAll('.book-card')];
-  function filterBooks(){
-    const term=searchInput.value.trim().toLowerCase();
-    const category=categorySelect.value;
-    let visible=0;
-    cards.forEach(card=>{
-      const matchesText=(card.dataset.search+' '+card.innerText).toLowerCase().includes(term);
-      const matchesCategory=category==='all'||card.dataset.category===category;
-      const show=matchesText&&matchesCategory;
-      card.style.display=show?'flex':'none';
-      if(show)visible++;
-    });
-    document.getElementById('empty').style.display=visible?'none':'block';
-  }
-  searchInput.addEventListener('input',filterBooks);
-  categorySelect.addEventListener('change',filterBooks);
-  function contactFor(title){
-    const email='YOUR-EMAIL@example.com';
-    const subject=encodeURIComponent('Enquiry about '+title);
-    window.location.href='mailto:'+email+'?subject='+subject;
-  }
-  document.getElementById('year').textContent=new Date().getFullYear();
-</script>
+<script src="checkout-links.js" defer></script>
+<script src="checkout.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
